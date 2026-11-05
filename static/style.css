@@ -1,0 +1,178 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #10131c;
+    color: #f1f5f9;
+    min-height: 100vh;
+}
+
+header {
+    text-align: center;
+    padding: 45px 20px;
+    background: #191f2d;
+    border-bottom: 1px solid #303849;
+}
+
+header h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #aab4c5;
+}
+
+main {
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+.comparison {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.protocol-card,
+.login-section,
+.instructions {
+    background: #191f2d;
+    border: 1px solid #303849;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.protocol-card h2 {
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.protocol-card p {
+    color: #aab4c5;
+    margin: 18px 0;
+}
+
+.status {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 7px 12px;
+    border-radius: 20px;
+}
+
+.danger {
+    background: #48252c;
+    color: #ff8d98;
+}
+
+.success {
+    background: #173d31;
+    color: #69e3ae;
+}
+
+.http {
+    border-top: 3px solid #ef6464;
+}
+
+.https {
+    border-top: 3px solid #38c994;
+}
+
+a {
+    display: inline-block;
+    text-decoration: none;
+    color: white;
+    background: #34415a;
+    padding: 11px 18px;
+    border-radius: 7px;
+}
+
+a:hover {
+    background: #465979;
+}
+
+.login-section h2,
+.instructions h2 {
+    margin-bottom: 12px;
+}
+
+.login-section > p {
+    color: #aab4c5;
+    margin-bottom: 22px;
+}
+
+label {
+    display: block;
+    margin: 15px 0 8px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    background: #10131c;
+    border: 1px solid #39445a;
+    border-radius: 7px;
+    color: white;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 20px;
+    background: #3977e8;
+    border: none;
+    border-radius: 7px;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #2861c8;
+}
+
+.result {
+    background: #202c40;
+    padding: 20px;
+    margin-top: 25px;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+.result h3 {
+    margin-bottom: 12px;
+}
+
+.result p {
+    margin: 8px 0;
+}
+
+.instructions ol {
+    margin: 15px 0 0 22px;
+    color: #b8c2d2;
+    line-height: 2;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #8792a5;
+}
+
+@media (max-width: 650px) {
+    .comparison {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+}

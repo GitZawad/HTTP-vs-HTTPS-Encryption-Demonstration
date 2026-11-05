@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTTP vs HTTPS Demonstrator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <header>
+        <h1>HTTP vs HTTPS</h1>
+        <p>Network Traffic Encryption Demonstrator</p>
+    </header>
+
+    <main>
+        <section class="comparison">
+            <div class="protocol-card http">
+                <h2>HTTP</h2>
+                <span class="status danger">UNENCRYPTED</span>
+                <p>Data is transmitted without TLS encryption.</p>
+                <a href="http://localhost:8080">Open HTTP</a>
+            </div>
+
+            <div class="protocol-card https">
+                <h2>HTTPS</h2>
+                <span class="status success">TLS ENCRYPTED</span>
+                <p>Application data is protected using TLS.</p>
+                <a href="https://localhost:8443">Open HTTPS</a>
+            </div>
+        </section>
+
+        <section class="login-section">
+            <h2>Traffic Demonstration</h2>
+            <p>Submit dummy information to observe network traffic.</p>
+
+            <form action="/submit" method="POST">
+                <label for="username">Test Username</label>
+                <input type="text" id="username" name="username"
+                       placeholder="Enter a test username" required>
+
+                <label for="password">Test Password</label>
+                <input type="text" id="password" name="password"
+                       placeholder="Enter a dummy password" required>
+
+                <button type="submit">Send Test Request</button>
+            </form>
+
+            {% if submitted %}
+            <div class="result">
+                <h3>Request Received</h3>
+                <p><strong>Protocol:</strong> {{ protocol }}</p>
+                <p><strong>Username:</strong> {{ username }}</p>
+                <p><strong>Password:</strong> {{ password }}</p>
+                <p>Inspect this request in Wireshark.</p>
+            </div>
+            {% endif %}
+        </section>
+
+        <section class="instructions">
+            <h2>How to test</h2>
+            <ol>
+                <li>Open the HTTP link and submit dummy credentials.</li>
+                <li>Capture traffic using Wireshark.</li>
+                <li>Repeat using the HTTPS link.</li>
+                <li>Compare the captured packets.</li>
+            </ol>
+        </section>
+    </main>
+
+    <footer>
+        <p>Network Security Project | HTTP vs HTTPS Demonstrator</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
